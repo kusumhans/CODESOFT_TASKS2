@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: #0a0a0a;
+}
+
+/* ---------------------------------------------------------
+   Toast notifications
+   These are created with plain DOM APIs (createElement,
+   appendChild, classList) from src/utils/toast.js, rather
+   than through React state, to demonstrate direct DOM
+   manipulation alongside the React UI.
+----------------------------------------------------------*/
+.toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 200px;
+  max-width: 90vw;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.75rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-success { background-color: #262626; color: #f5f5f5; }
+.toast-danger  { background-color: #dc2626; }
+.toast-info    { background-color: #404040; color: #f5f5f5; }
+
+.toast-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.toast-hide {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+}
+
+/* Custom scrollbar for task lists */
+.task-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.task-scroll::-webkit-scrollbar-thumb {
+  background-color: #c7d2fe;
+  border-radius: 9999px;
+}
